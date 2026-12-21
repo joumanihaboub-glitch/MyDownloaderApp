@@ -20,7 +20,7 @@ class SettingsView(
 
     init {
         val root = LinearLayout(context).apply {
-            orientation = VERTICAL
+            orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.rgb(250, 250, 250))
             setPadding(dp(16), dp(20), dp(16), dp(16))
         }

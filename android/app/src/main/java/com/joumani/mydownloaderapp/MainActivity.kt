@@ -23,7 +23,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         store.load(this)
 
-        val root = LinearLayout(this).apply { orientation = VERTICAL }
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
 
         val title = TextView(this).apply {
             text = "محمّل الوسائط"
@@ -42,7 +42,7 @@ class MainActivity : Activity() {
         }
 
         val tabs = LinearLayout(this).apply {
-            orientation = HORIZONTAL
+            orientation = LinearLayout.HORIZONTAL
             setBackgroundColor(Color.rgb(240, 240, 240))
         }
 

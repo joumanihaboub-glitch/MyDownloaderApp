@@ -122,11 +122,11 @@ class BrowserView(
     private lateinit var forwardButton: Button
 
     init {
-        orientation = VERTICAL
+        orientation = LinearLayout.VERTICAL
         setBackgroundColor(Color.WHITE)
 
         val header = LinearLayout(context).apply {
-            orientation = HORIZONTAL
+            orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setBackgroundColor(Color.rgb(30, 60, 110))
             setPadding(dp(8), dp(8), dp(8), dp(8))
@@ -143,7 +143,7 @@ class BrowserView(
             textSize = 16f
             setTextColor(Color.WHITE)
             isSingleLine = true
-            ellipsize = TextUtils.Ellipsize.END
+            ellipsize = TextUtils.TruncateAt.END
             gravity = Gravity.END
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
@@ -220,7 +220,7 @@ class BrowserView(
         )
 
         detectedBar = LinearLayout(context).apply {
-            orientation = HORIZONTAL
+            orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             visibility = View.GONE
             setBackgroundColor(Color.rgb(238, 244, 255))
@@ -231,7 +231,7 @@ class BrowserView(
             textSize = 13f
             setTextColor(Color.rgb(30, 90, 180))
             isSingleLine = true
-            ellipsize = TextUtils.Ellipsize.END
+            ellipsize = TextUtils.TruncateAt.END
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
 
@@ -249,7 +249,7 @@ class BrowserView(
         )
 
         val controls = LinearLayout(context).apply {
-            orientation = HORIZONTAL
+            orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setBackgroundColor(Color.rgb(248, 248, 248))
             setPadding(dp(8), dp(6), dp(8), dp(6))

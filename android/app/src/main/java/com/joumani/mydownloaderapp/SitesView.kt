@@ -14,7 +14,7 @@ class SitesView(
 ) : LinearLayout(context) {
 
     init {
-        orientation = VERTICAL
+        orientation = LinearLayout.VERTICAL
         setBackgroundColor(Color.rgb(250, 250, 250))
         setPadding(dp(16), dp(20), dp(16), dp(16))
 

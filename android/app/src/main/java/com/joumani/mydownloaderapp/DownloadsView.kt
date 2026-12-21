@@ -47,11 +47,11 @@ class DownloadsView(
     }
 
     init {
-        orientation = VERTICAL
+        orientation = LinearLayout.VERTICAL
         setBackgroundColor(Color.rgb(250, 250, 250))
 
         val manualBar = LinearLayout(context).apply {
-            orientation = HORIZONTAL
+            orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(12), dp(12), dp(12), dp(8))
         }
@@ -152,7 +152,7 @@ class DownloadsView(
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
             val item = getItem(position) ?: return View(context)
             val row = (convertView as? LinearLayout) ?: LinearLayout(context).apply {
-                orientation = VERTICAL
+                orientation = LinearLayout.VERTICAL
                 setPadding(dp(14), dp(10), dp(14), dp(10))
             }
             row.removeAllViews()
@@ -160,13 +160,13 @@ class DownloadsView(
                 if (position % 2 == 0) Color.rgb(255, 255, 255) else Color.rgb(250, 250, 250)
             )
 
-            val top = LinearLayout(context).apply { orientation = HORIZONTAL }
+            val top = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
             val name = TextView(context).apply {
                 text = item.fileName
                 textSize = 15f
                 setTextColor(Color.rgb(25, 25, 25))
                 isSingleLine = true
-                ellipsize = TextUtils.Ellipsize.END
+                ellipsize = TextUtils.TruncateAt.END
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             }
             val status = TextView(context).apply {
@@ -213,7 +213,7 @@ class DownloadsView(
 
             if (item.status == "completed") {
                 val bottom = LinearLayout(context).apply {
-                    orientation = HORIZONTAL
+                    orientation = LinearLayout.HORIZONTAL
                     gravity = Gravity.END
                 }
                 val open = Button(context).apply {
@@ -231,7 +231,7 @@ class DownloadsView(
                     textSize = 11f
                     setTextColor(Color.rgb(150, 70, 70))
                     isSingleLine = true
-                    ellipsize = TextUtils.Ellipsize.END
+                    ellipsize = TextUtils.TruncateAt.END
                 }
                 row.addView(url)
             }
