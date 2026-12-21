@@ -49,11 +49,18 @@ struct DownloadsView: View {
     private var downloadsList: some View {
         List {
             if dm.items.isEmpty {
-                ContentUnavailableView(
-                    "ما فيه تحميلات",
-                    systemImage: "arrow.down.circle",
-                    description: Text("افتح YouTube من تبويب المواقع وحمّل مقطع")
-                )
+                VStack(spacing: 8) {
+                    Image(systemName: "arrow.down.circle")
+                        .font(.system(size: 40))
+                        .foregroundStyle(.secondary)
+                    Text("ما فيه تحميلات")
+                        .font(.headline)
+                    Text("افتح YouTube من تبويب المواقع وحمّل مقطع")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity, minHeight: 160)
             } else {
                 ForEach(dm.items) { item in
                     VStack(alignment: .leading, spacing: 8) {

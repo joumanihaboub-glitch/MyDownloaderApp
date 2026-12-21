@@ -46,7 +46,7 @@ struct BrowserView: View {
             .navigationTitle(pageTitle.isEmpty ? siteName : pageTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .navigationBarLeading) {
                     Button("إغلاق") { dismiss() }
                 }
                 ToolbarItemGroup(placement: .bottomBar) {
