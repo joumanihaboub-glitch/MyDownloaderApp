@@ -46,10 +46,10 @@ struct BrowserView: View {
             .navigationTitle(pageTitle.isEmpty ? siteName : pageTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button("إغلاق") { dismiss() }
-                }
-                ToolbarItemGroup(placement: .bottomBar) {
+                Button("إغلاق") { dismiss() }
+            }
+            .safeAreaInset(edge: .bottom) {
+                HStack(spacing: 12) {
                     Button { goBackToken = UUID() } label: {
                         Image(systemName: "chevron.backward")
                     }
@@ -66,8 +66,6 @@ struct BrowserView: View {
                         Image(systemName: "arrow.clockwise")
                     }
 
-                    Spacer()
-
                     if detectedMedia != nil {
                         Button {
                             promptMedia = detectedMedia
@@ -77,6 +75,9 @@ struct BrowserView: View {
                         }
                     }
                 }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(.ultraThinMaterial)
             }
             .onAppear { currentURLString = initialURL }
             .onReceive(NotificationCenter.default.publisher(for: .focusMediaDoubleTapped)) { note in
