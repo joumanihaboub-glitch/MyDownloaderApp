@@ -92,7 +92,7 @@ struct BrowserView: View {
                 promptMedia = media
                 showDownloadPrompt = true
             }
-            .onChange(of: detectedMedia) { _, newValue in
+            .onChange(of: detectedMedia) { newValue in
                 // When a YouTube watch page is opened and media is detected, ask.
                 if let media = newValue, isYouTubeWatchPage(currentURLString) {
                     promptMedia = media
