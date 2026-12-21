@@ -1,0 +1,109 @@
+name: Build iOS IPA (unsigned)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+
+      - name: Prepare app folder
+        run: |
+          set -euo pipefail
+          rm -rf build/MyDownloaderApp
+          mkdir -p build/MyDownloaderApp
+          cp -R AppleDownloaderApp/* build/MyDownloaderApp/
+
+      - name: Create Xcode project with SwiftPM-free structure
+        run: |
+          set -euo pipefail
+          cd build
+          # Create a minimal Xcode project using xcodegen if available, else use swift package not suitable.
+          # Fallback: build using xcodebuild with a generated project via swiftpm is not for iOS apps.
+          # So we generate a project using ruby script via xcodeproj gem alternative: use swift tool.
+          echo "Using xcodebuild -project requires an .xcodeproj. We'll generate one with a simple Swift script."
+      
+      - name: Install xcodegen
+        run: |
+          brew install xcodegen
+
+      - name: Generate project.yml
+        run: |
+          set -euo pipefail
+          cat > build/project.yml <<'YAML'
+          name: MyDownloaderApp
+          options:
+            bundleIdPrefix: com.focus
+          settings:
+            base:
+              PRODUCT_BUNDLE_IDENTIFIER: com.focus.mydownloader
+              SWIFT_VERSION: 5.0
+              IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+              TARGETED_DEVICE_FAMILY: "1,2"
+              INFOPLIST_FILE: MyDownloaderApp/Info.plist
+              CODE_SIGN_STYLE: Manual
+              CODE_SIGNING_ALLOWED: NO
+              CODE_SIGNING_REQUIRED: NO
+              CODE_SIGN_IDENTITY: ""
+              DEVELOPMENT_TEAM: ""
+          targets:
+            MyDownloaderApp:
+              type: application
+              platform: iOS
+              sources:
+                - path: MyDownloaderApp
+              settings:
+                base:
+                  INFOPLIST_FILE: MyDownloaderApp/Info.plist
+                  PRODUCT_BUNDLE_IDENTIFIER: com.focus.mydownloader
+                  ASSETCATALOG_COMPILER_APPICON_NAME: ""
+          YAML
+
+      - name: Generate xcodeproj
+        run: |
+          set -euo pipefail
+          cd build
+          xcodegen generate
+
+      - name: Build unsigned .app
+        run: |
+          set -euo pipefail
+          cd build
+          xcodebuild \
+            -project MyDownloaderApp.xcodeproj \
+            -scheme MyDownloaderApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            clean build
+
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          cd build
+          APP_PATH=$(find DerivedData/Build/Products/Release-iphoneos -maxdepth 2 -name "*.app" | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "No .app found"
+            find DerivedData/Build/Products -maxdepth 4 -type d -name "*.app" || true
+            exit 1
+          fi
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry MyDownloaderApp-unsigned.ipa Payload
+          ls -lah MyDownloaderApp-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyDownloaderApp-unsigned-ipa
+          path: build/MyDownloaderApp-unsigned.ipa
