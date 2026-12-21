@@ -45,8 +45,15 @@ struct BrowserView: View {
             }
             .navigationTitle(pageTitle.isEmpty ? siteName : pageTitle)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                Button("إغلاق") { dismiss() }
+            .safeAreaInset(edge: .top) {
+                HStack {
+                    Spacer()
+                    Button("إغلاق") { dismiss() }
+                        .buttonStyle(.borderedProminent)
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 6)
+                .background(.ultraThinMaterial)
             }
             .safeAreaInset(edge: .bottom) {
                 HStack(spacing: 12) {
